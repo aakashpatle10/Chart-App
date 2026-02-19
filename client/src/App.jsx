@@ -18,10 +18,13 @@ function App() {
     setIsLoading(true)
 
     try {
-      const response = await axios.post("http://localhost:3001/ask||https://chart-app-server.onrender.com", {
+      const API_URL = window.location.hostname === "localhost"
+        ? "http://localhost:3001"
+        : "https://chart-app-server.onrender.com";
+
+      const response = await axios.post(`${API_URL}/ask`, {
         question: input
       });
-
       const botMessage = {
         id: Date.now() + 1,
         text: response.data.response,
