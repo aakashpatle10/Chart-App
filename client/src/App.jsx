@@ -18,7 +18,7 @@ function App() {
     setIsLoading(true)
 
     try {
-      const response = await axios.post("http://localhost:3001/ask", {
+      const response = await axios.post("http://localhost:3001/ask||https://chart-app-server.onrender.com", {
         question: input
       });
 
